@@ -4,9 +4,12 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 type Theme = "light" | "dark" | "system";
 
-const ThemeContext = createContext({
-  theme: "system" as Theme,
-  setTheme: (_theme: Theme) => {},
+const ThemeContext = createContext<{
+  theme: Theme;
+  setTheme: React.Dispatch<React.SetStateAction<Theme>>;
+}>({
+  theme: "system",
+  setTheme: () => undefined,
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -14,7 +17,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem("bi-diary-theme") as Theme | null;
-    if (saved) setTheme(saved);
+    if (saved === "light" || saved === "dark" || saved === "system") {
+      queueMicrotask(() => setTheme(saved));
+    }
   }, []);
 
   useEffect(() => {
