@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ProductCard } from "../components/product-card";
-import { products } from "../lib/catalog";
+import { getCatalogProducts } from "../lib/products";
 
-export default function Home() {
+export default async function Home() {
+  const { products } = await getCatalogProducts();
   return (
     <main>
       <section className="hero">
